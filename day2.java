@@ -158,3 +158,461 @@ class day22{
         dectobin(n);
     }
 }
+
+
+//HOME WORK
+
+import java.util.*;
+
+class NumberProblems {
+
+    // 1. Print digits in reverse order
+    static void printReverseOrder(int n) {
+        while (n > 0) {
+            int rem = n % 10;
+            System.out.print(rem + " ");
+            n /= 10;
+        }
+        System.out.println();
+    }
+
+    // 2. Count number of digits
+    static int countDigits(int n) {
+        int count = 0;
+        if (n == 0) return 1;
+
+        while (n > 0) {
+            count++;
+            n /= 10;
+        }
+        return count;
+    }
+
+    // 3. Sum of all digits
+    static int sumDigits(int n) {
+        int sum = 0;
+        while (n > 0) {
+            sum += n % 10;
+            n /= 10;
+        }
+        return sum;
+    }
+
+    // 4. Product of all digits
+    static int productDigits(int n) {
+        int product = 1;
+        if (n == 0) return 0;
+
+        while (n > 0) {
+            product *= n % 10;
+            n /= 10;
+        }
+        return product;
+    }
+
+    // 5. Sum of factorial of each digit
+    static int sumFactorialDigits(int n) {
+        int sum = 0;
+
+        while (n > 0) {
+            int rem = n % 10;
+            int fact = 1;
+
+            for (int i = 1; i <= rem; i++) {
+                fact *= i;
+            }
+
+            sum += fact;
+            n /= 10;
+        }
+        return sum;
+    }
+
+    // 6. Reverse the number
+    static int reverseNumber(int n) {
+        int rev = 0;
+
+        while (n > 0) {
+            int rem = n % 10;
+            rev = rev * 10 + rem;
+            n /= 10;
+        }
+        return rev;
+    }
+
+    // 7. Count odd and even digits
+    static void countOddEvenDigits(int n) {
+        int odd = 0, even = 0;
+
+        while (n > 0) {
+            int rem = n % 10;
+
+            if (rem % 2 == 0)
+                even++;
+            else
+                odd++;
+
+            n /= 10;
+        }
+
+        System.out.println("Odd = " + odd);
+        System.out.println("Even = " + even);
+    }
+
+    // 8. Identify prime digits
+    static void primeDigits(int n) {
+        System.out.print("Prime digits: ");
+
+        while (n > 0) {
+            int rem = n % 10;
+
+            if (rem == 2 || rem == 3 ||
+                rem == 5 || rem == 7) {
+                System.out.print(rem + " ");
+            }
+
+            n /= 10;
+        }
+        System.out.println();
+    }
+
+    // 9. Palindrome Number
+    static void palindrome(int n) {
+        int original = n;
+        int rev = 0;
+
+        while (n > 0) {
+            int rem = n % 10;
+            rev = rev * 10 + rem;
+            n /= 10;
+        }
+
+        if (original == rev)
+            System.out.println("Palindrome");
+        else
+            System.out.println("Not Palindrome");
+    }
+
+    // 10. Armstrong Number
+    static void armstrong(int n) {
+        int original = n;
+        int temp = n;
+        int count = 0;
+        long sum = 0;
+
+        do {
+            count++;
+            temp /= 10;
+        } while (temp > 0);
+
+        temp = n;
+
+        while (temp > 0) {
+            int rem = temp % 10;
+            long power = 1;
+
+            for (int i = 1; i <= count; i++) {
+                power *= rem;
+            }
+
+            sum += power;
+            temp /= 10;
+        }
+
+        if (sum == original)
+            System.out.println("Armstrong Number");
+        else
+            System.out.println("Not Armstrong Number");
+    }
+
+    // 11. Adam Number
+    static void adamNumber(int n) {
+        int rev = 0;
+        int temp = n;
+
+        while (temp > 0) {
+            rev = rev * 10 + temp % 10;
+            temp /= 10;
+        }
+
+        long square1 = (long) n * n;
+        long square2 = (long) rev * rev;
+
+        long reverseSquare1 = 0;
+        temp = (int) square1;
+
+        while (temp > 0) {
+            reverseSquare1 = reverseSquare1 * 10 + temp % 10;
+            temp /= 10;
+        }
+
+        if (reverseSquare1 == square2)
+            System.out.println("Adam Number");
+        else
+            System.out.println("Not Adam Number");
+    }
+
+    // 12. Kaprekar Number
+    static void kaprekarNumber(int n) {
+        long square = (long) n * n;
+        long temp = n;
+        long divisor = 1;
+
+        while (temp > 0) {
+            divisor *= 10;
+            temp /= 10;
+        }
+
+        long right = square % divisor;
+        long left = square / divisor;
+
+        if (left + right == n)
+            System.out.println("Kaprekar Number");
+        else
+            System.out.println("Not Kaprekar Number");
+    }
+
+    // 13. Happy Number
+    static void happyNumber(int n) {
+        int temp = n;
+
+        while (temp != 1 && temp != 4) {
+            int sum = 0;
+
+            while (temp > 0) {
+                int rem = temp % 10;
+                sum += rem * rem;
+                temp /= 10;
+            }
+
+            temp = sum;
+        }
+
+        if (temp == 1)
+            System.out.println("Happy Number");
+        else
+            System.out.println("Not Happy Number");
+    }
+
+    // 14. Strong Number
+    static void strongNumber(int n) {
+        int original = n;
+        int sum = 0;
+
+        while (n > 0) {
+            int rem = n % 10;
+            int fact = 1;
+
+            for (int i = 1; i <= rem; i++) {
+                fact *= i;
+            }
+
+            sum += fact;
+            n /= 10;
+        }
+
+        if (sum == original)
+            System.out.println("Strong Number");
+        else
+            System.out.println("Not Strong Number");
+    }
+
+    // 15. Lucas Number Series
+    static void lucasSeries(int n) {
+        int a = 2, b = 1;
+
+        for (int i = 1; i <= n; i++) {
+            System.out.print(a + " ");
+
+            int c = a + b;
+            a = b;
+            b = c;
+        }
+
+        System.out.println();
+    }
+
+    // 16. Harshad Number
+    static void harshadNumber(int n) {
+        int temp = n;
+        int sum = 0;
+
+        while (temp > 0) {
+            sum += temp % 10;
+            temp /= 10;
+        }
+
+        if (sum != 0 && n % sum == 0)
+            System.out.println("Harshad Number");
+        else
+            System.out.println("Not Harshad Number");
+    }
+
+    // 17. Print digits with space (original order)
+    static void printDigitsSpace(int n) {
+        String str = String.valueOf(n);
+
+        for (int i = 0; i < str.length(); i++) {
+            System.out.print(str.charAt(i) + " ");
+        }
+
+        System.out.println();
+    }
+
+    // 18. Print all even and odd digits
+    static void printEvenOddDigits(int n) {
+        String str = String.valueOf(n);
+        String even = "";
+        String odd = "";
+
+        for (int i = 0; i < str.length(); i++) {
+            int digit = str.charAt(i) - '0';
+
+            if (digit % 2 == 0)
+                even += digit + " ";
+            else
+                odd += digit + " ";
+        }
+
+        System.out.println("Even: " + even);
+        System.out.println("Odd: " + odd);
+    }
+
+    // 19. Disarium Number
+    static void disariumNumber(int n) {
+        int original = n;
+        int temp = n;
+        int count = 0;
+        long sum = 0;
+
+        do {
+            count++;
+            temp /= 10;
+        } while (temp > 0);
+
+        temp = n;
+
+        while (temp > 0) {
+            int rem = temp % 10;
+            long power = 1;
+
+            for (int i = 1; i <= count; i++) {
+                power *= rem;
+            }
+
+            sum += power;
+            count--;
+            temp /= 10;
+        }
+
+        if (sum == original)
+            System.out.println("Disarium Number");
+        else
+            System.out.println("Not Disarium Number");
+    }
+
+    // 20. Merge two numbers
+    static String mergeNumbers(int a, int b) {
+        return String.valueOf(a) + String.valueOf(b);
+    }
+
+    // 21. Split Phone Number
+    static void splitPhoneNumber(String phone) {
+        if (phone.length() != 10) {
+            System.out.println("Invalid phone number");
+            return;
+        }
+
+        System.out.println(
+            phone.substring(0, 3) + "-" +
+            phone.substring(3, 6) + "-" +
+            phone.substring(6, 10)
+        );
+    }
+
+    // 22. Convert Integer to Binary
+    static String integerToBinary(int n) {
+        if (n == 0) return "0";
+
+        String binary = "";
+
+        while (n > 0) {
+            int rem = n % 2;
+            binary = rem + binary;
+            n /= 2;
+        }
+
+        return binary;
+    }
+
+    public static void main(String[] args) {
+
+        // Call any method here for practice
+
+        System.out.println("1. Reverse Order:");
+        printReverseOrder(1234);
+
+        System.out.println("2. Count Digits:");
+        System.out.println(countDigits(4567));
+
+        System.out.println("3. Sum of Digits:");
+        System.out.println(sumDigits(234));
+
+        System.out.println("4. Product of Digits:");
+        System.out.println(productDigits(123));
+
+        System.out.println("5. Sum of Factorial Digits:");
+        System.out.println(sumFactorialDigits(145));
+
+        System.out.println("6. Reverse Number:");
+        System.out.println(reverseNumber(789));
+
+        System.out.println("7. Odd and Even Count:");
+        countOddEvenDigits(123456);
+
+        System.out.println("8. Prime Digits:");
+        primeDigits(2375);
+
+        System.out.println("9. Palindrome:");
+        palindrome(121);
+
+        System.out.println("10. Armstrong:");
+        armstrong(153);
+
+        System.out.println("11. Adam:");
+        adamNumber(12);
+
+        System.out.println("12. Kaprekar:");
+        kaprekarNumber(45);
+
+        System.out.println("13. Happy:");
+        happyNumber(19);
+
+        System.out.println("14. Strong:");
+        strongNumber(145);
+
+        System.out.println("15. Lucas Series:");
+        lucasSeries(6);
+
+        System.out.println("16. Harshad:");
+        harshadNumber(18);
+
+        System.out.println("17. Print Digits:");
+        printDigitsSpace(1234);
+
+        System.out.println("18. Even and Odd Digits:");
+        printEvenOddDigits(326741);
+
+        System.out.println("19. Disarium:");
+        disariumNumber(89);
+
+        System.out.println("20. Merge Numbers:");
+        System.out.println(mergeNumbers(123, 456));
+
+        System.out.println("21. Phone Number:");
+        splitPhoneNumber("9876543210");
+
+        System.out.println("22. Binary:");
+        System.out.println(integerToBinary(5));
+    }
+}
